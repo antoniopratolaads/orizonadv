@@ -1521,7 +1521,7 @@ body:has(#cinema[open]) .crew *{animation-play-state:paused!important}
 /* Shopify, vendite prima e dopo l'intervento */
 .billstory{grid-template-columns:45fr 49fr;gap:6%}
 .salesCard{position:relative;min-width:0;width:100%;margin-inline:auto;max-width:560px;border-radius:26px;padding:clamp(20px,2.1vw,33px);background:#fff;color:var(--ink);box-shadow:0 40px 90px -24px #0006;transform:translateY(calc(50px * (1 - var(--show))))}
-.sChoose,.sRead,.sChoose button,.careControls,.viewChoices,.sMetric,.sRef,.lastLinks .wrap,.lastLinks nav,.signature,.phases,.phases div,.callAntonio,.recap,.budgetGrid label,.confidential{display:flex;align-items:center}
+.sChoose,.sRead,.sChoose button,.careControls,.viewChoices,.sMetric,.sRef,.signature,.phases,.phases div,.callAntonio,.recap,.budgetGrid label,.confidential{display:flex;align-items:center}
 .sChoose{border-radius:40px;padding:4px;background:#edf1fb;gap:2px}
 .sChoose button{flex:1;padding:8px 7px;min-height:44px;font-size:15px;letter-spacing:-.02em;color:#364363;justify-content:center;gap:8px;font-weight:600;transition:background .22s,color .22s;border-radius:30px}
 .sChoose [aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 4px 10px -5px #354cfa80}
@@ -1628,12 +1628,8 @@ body:has(#cinema[open]) .crew *{animation-play-state:paused!important}
 .recap strong,.recap span{display:block;overflow-wrap:anywhere;font-size:15px}
 .recap span{font-size:13px;color:#4c5870}
 #changeSite{flex-shrink:0;font-size:14px;color:#253de1;font-weight:600;min-height:44px}
-.lastLinks .wrap{padding:34px 0;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;font-size:15px}
-.lastLinks nav{gap:6px 23px;font-weight:550;flex-wrap:wrap}
+.lastLinks{text-align:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 .lastLinks a{display:inline-flex;align-items:center;min-height:44px}
-.lastLinks .brand{margin:0}
-.lastLinks .wrap>div{color:var(--muted);font-size:14px}
-.lastLinks .wrap>div a{margin-left:10px}
 @media(max-width:1090px){
  .enquiry{gap:4%}
  .billstory{gap:4%;grid-template-columns:43fr 53fr}
@@ -1654,7 +1650,6 @@ body:has(#cinema[open]) .crew *{animation-play-state:paused!important}
  .careControls{flex-direction:column;justify-content:center;align-items:stretch}
  .careControls .sChoose{min-width:0;width:min(100%,390px);margin:auto}
  #careLabel{text-align:center;font-size:14px}
- .lastLinks .wrap{flex-direction:column;align-items:start}
  .sTotals strong{font-size:clamp(21px,4.2vw,28px)}
 }
 @media(max-width:600px){
@@ -1693,9 +1688,6 @@ body:has(#cinema[open]) .crew *{animation-play-state:paused!important}
  .confidential{font-size:12px;letter-spacing:-.015em}
  .formField label,#modulo legend{font-size:16px}
  .formField input{font-size:16px}
- .lastLinks .wrap{padding:24px 0;gap:9px;font-size:14px}
- .lastLinks .wrap>div a{margin-left:0;display:flex;width:fit-content}
- .lastLinks nav{gap:0 18px}
 }
 @media(max-width:365px){
  .sMetric{gap:12px}
