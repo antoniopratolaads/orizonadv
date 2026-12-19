@@ -268,12 +268,54 @@ rateButton.onclick=()=>{
  if(!shipChange.hidden&&!reduced.matches)update(shipChange)
 };
 const jobs=[
- ['Leonardo scrive la scheda.','Nella foto trova i 28 cm che mancano nel listino. Li aggiunge al titolo, così un pasticciere può cercare la misura giusta.','Dal listino','Padella alta a saltare','Titolo per la ricerca','Padella alta a saltare Pensofal, alluminio, Ø 28 cm'],
- ['Holmes controlla il peso.','La foto dice 1,36 kg. Il listino riporta zero. Holmes segnala la differenza al team prima che un dato sbagliato finisca online.','Peso nel listino','0 kg','Da verificare','La foto indica 1,36 kg. Serve una conferma.'],
- ['Galileo traduce la scheda.','Un cuoco francese cerca una «sauteuse». Galileo usa il termine di settore e mantiene diametro, materiale e marchio.','In italiano','Padella alta a saltare','In francese','Sauteuse Pensofal en aluminium, Ø 28 cm'],
- ['Volta prepara il feed.','Volta mette ogni caratteristica nel suo campo e collega il diametro alla variante giusta. Google riceve dati utilizzabili per Shopping.','Prima','Taglia e materiale assenti','Google Shopping','Misura 28 cm · Alluminio · Pensofal'],
- ['Archimede segue l’acquisto.','Quando la padella viene ordinata, il browser e il server possono segnalare la stessa vendita. Archimede confronta gli identificativi.','Segnali ricevuti','Browser + server','Stesso identificativo','Un solo acquisto da conteggiare'],
- ['Fibonacci valuta la spesa.','Incrocia il costo degli ordini con il margine e le scorte di questa variante. Il team decide se vale la pena aumentare il budget.','Variante da 28 cm','Vendite, disponibilità e margine','Decisione sul budget','Aumentare solo se il margine copre la pubblicità']
+ [
+  "Leonardo scrive la scheda.",
+  "Nel titolo del listino c’è solo il modello. Leonardo recupera potenza e tecnologia dalla scheda tecnica.",
+  "Dal listino",
+  "Ferroli Bluehelix Theta 24C",
+  "Titolo per la ricerca",
+  "Caldaia a condensazione Ferroli Bluehelix Theta 24C, 24 kW"
+ ],
+ [
+  "Holmes controlla la spedizione.",
+  "Senza il peso imballato, il costo di consegna in Francia può azzerare il margine. Holmes chiede una verifica prima della pubblicazione.",
+  "Peso imballato",
+  "Dato mancante",
+  "Azione",
+  "Verificare il peso con il magazzino"
+ ],
+ [
+  "Galileo traduce per la Francia.",
+  "Adatta il titolo alla ricerca di chi acquista in Francia e conserva modello, unità di misura e potenza.",
+  "In italiano",
+  "Caldaia a condensazione",
+  "In francese",
+  "Chaudière gaz à condensation Ferroli 24 kW"
+ ],
+ [
+  "Volta prepara Google Shopping.",
+  "Collega la variante da 24 kW al feed francese. Controlla che la pagina di destinazione mostri lo stesso modello e prezzo.",
+  "Mercato",
+  "Francia · EUR",
+  "Prodotto nel feed",
+  "Ferroli · Theta 24C · 24 kW"
+ ],
+ [
+  "Archimede segue l’ordine.",
+  "Il cliente compra la caldaia. Browser e server segnalano la stessa vendita. Archimede abbina gli identificativi per evitare un doppio conteggio.",
+  "Segnali ricevuti",
+  "Browser + server",
+  "Acquisti registrati",
+  "1 ordine in Francia"
+ ],
+ [
+  "Fibonacci calcola il margine.",
+  "Dal ricavo netto sottrae prodotto, consegna e pubblicità. Il team decide se conviene aumentare il budget in Francia.",
+  "Esempio al netto IVA",
+  "600 € − 420 € di prodotto − 60 € di consegna − 45 € di annunci",
+  "Margine di contribuzione",
+  "75 € su questo ordine"
+ ]
 ];
 const crew=$('#strumenti'),bots=all('[data-robot]'),sequence=$('#sequence');
 let selected=0,timer=null;
@@ -290,7 +332,7 @@ function robot(n){
  put('partNo','0'+(selected+1)+' / 06');
  ['jobTitle','jobDetail','jobInput','jobBefore','jobTag span','jobAfter'].forEach((id,i)=>put(id,job[i]));
  $('.scan').dataset.scene=selected;
- put('sceneTag',['Ø 28 cm','1,36 kg','IT → FR','Shopping','1 ordine','Budget'][selected]);
+ put('sceneTag',['24 kW','Peso?','IT → FR','Shopping','1 ordine','75 €'][selected]);
  if(!reduced.matches){update($('.output'));update($('#fieldNote'));update($('.plate'))}
  const touch=innerWidth<=760;
  const x=touch?(selected%3+.5)/3:(selected+.5)/6;
@@ -327,7 +369,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();pau
 const mast=$('#mast'),orbit=$('.orbit'),opening=$('.opening'),graph=$('.graph'),mapWrap=$('.mapWrap');
 const scenes=all('.chapter,.shipping,.atlas,.london,.care,.crew'),panels=all('.chapter'),sectionLinks=all('#nav a');
 const variables=(el,key,value)=>el.style.setProperty('--'+key,value.toFixed(3));
-const partEls=[$('#metodo'),$('#risultati'),crew,$('#assistenza')];
+const partEls=[$('#metodo'),$('#buytutto'),$('#assistenza'),crew,$('#climando')];
 const closure=$('#parliamone'),fontGraph=$('.plot15');
 let frame=0,px=0,py=0;
 function paint(){
@@ -335,7 +377,7 @@ function paint(){
  const vh=innerHeight,top=scrollY,openingHeight=opening.offsetHeight;
  const positions=scenes.map(el=>el.getBoundingClientRect());
  const fold=vh*.44,at=partEls.map(el=>el.getBoundingClientRect().top);
- const active=closure.getBoundingClientRect().top<fold||at[0]>fold?-1:at[3]<fold&&$('#london').getBoundingClientRect().top>fold?3:at[2]<fold&&$('#buytutto').getBoundingClientRect().top>fold?2:at[1]<fold?1:0;
+ const active=closure.getBoundingClientRect().top<fold||at[0]>fold?-1:at[4]<fold?1:at[3]<fold?3:at[2]<fold?2:at[1]<fold?1:0;
  mast.classList.toggle('compact',top>28);mast.classList.toggle('atContact',closure.getBoundingClientRect().top<=100);
  sectionLinks.forEach((a,i)=>{a.classList.toggle('current',i===active);if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  if(reduced.matches)return;
@@ -350,7 +392,7 @@ function paint(){
    const show=clamp((vh-r.top)/Math.min(vh*.7,r.height*.84));
    variables(el,'show',1-Math.pow(1-show,2));variables(el,'travel',clamp((vh-r.top)/(vh+r.height))*2-1);
   }
-  if(i<2&&animations.matches)variables(el,'out',clamp((vh-positions[i+1].top)/Math.min(vh,r.height)))
+  if(el.classList.contains('chapter')&&panels.indexOf(el)<panels.length-1&&animations.matches)variables(el,'out',clamp((vh-positions[i+1].top)/Math.min(vh,r.height)))
  }
  for(const item of [graph,mapWrap,fontGraph]){
   const r=item.getBoundingClientRect();
@@ -634,5 +676,52 @@ function goToLegacySection(){
 }
 goToLegacySection();
 window.addEventListener('hashchange',goToLegacySection);
+
+
+// The native rail supports touch scrolling, keyboard navigation and a static expanded view.
+const track=$('#clientTrack'),brandRoot=$('.brands'),toggle=$('#brandExpand'),auto=$('#brandAuto');
+let rolling=!reduced.matches,railTimer,railVisible=false,railHover=false,expanded=false;
+const pauseMark=auto.innerHTML;
+function moveRail(dir){
+ const extent=track.scrollWidth-track.clientWidth;
+ const jump=track.children[1].offsetLeft-track.children[0].offsetLeft;
+ const origin=track.scrollLeft;
+ const wrap=dir>0&&origin>extent-3||dir<0&&origin<3;
+ track.scrollTo({left:wrap?(dir>0?0:extent):origin+dir*jump,behavior:reduced.matches||wrap?'instant':'smooth'})
+}
+function schedule(){
+ clearTimeout(railTimer);
+ auto.innerHTML=rolling?pauseMark:icon('play');
+ auto.setAttribute('aria-label',rolling?'Pausa scorrimento clienti':'Avvia scorrimento clienti');
+ if(rolling&&!expanded&&railVisible&&!railHover&&!document.hidden)railTimer=setTimeout(()=>{moveRail(1);schedule()},2400)
+}
+function halt(){rolling=false;schedule()}
+$('#prevBrand').onclick=()=>{halt();moveRail(-1)};
+$('#nextBrand').onclick=()=>{halt();moveRail(1)};
+auto.onclick=()=>{rolling=!rolling;schedule()};
+track.addEventListener('pointerdown',halt,{passive:true});
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>5)halt()},{passive:true});
+track.addEventListener('focusin',halt);
+track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){railHover=true;schedule()}});
+track.addEventListener('pointerleave',()=>{railHover=false;schedule()});
+track.addEventListener('keydown',e=>{
+ if(!expanded&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();halt();moveRail(e.key==='ArrowRight'?1:-1)}
+});
+toggle.onclick=()=>{
+ expanded=!expanded;
+ halt();
+ brandRoot.classList.toggle('showAll',expanded);
+ toggle.setAttribute('aria-expanded',String(expanded));
+ toggle.innerHTML=expanded?'Riduci elenco '+icon('close'):'Tutti i 30 clienti '+icon('plus');
+ track.scrollLeft=0;
+ brandRoot.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+ sizes()
+};
+document.addEventListener('visibilitychange',schedule);
+reduced.addEventListener('change',()=>{if(reduced.matches)halt()});
+if('IntersectionObserver' in window)new IntersectionObserver(items=>{
+ railVisible=items[0].isIntersecting;schedule()
+}).observe(brandRoot);
+schedule();
 
 })();

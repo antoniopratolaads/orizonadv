@@ -1707,3 +1707,123 @@ body:has(#cinema[open]) .crew *{animation-play-state:paused!important}
  .phases div{font-size:13px}
  .confidential{align-items:flex-start}
 }
+
+/* Case study in apertura */
+.frontBuy>img{object-position:88% 40%}
+.frontBuy .sticker img{height:1.55em}
+.sideLondon .sticker{left:10%;transform:rotate(-6deg)}
+.sideLondon .sticker img{height:1em}
+.brands{max-width:1530px;margin:auto;padding:17px 0 23px;position:relative;display:flex;flex-direction:column;gap:6px;isolation:isolate}
+#clientTrack{list-style:none;padding:0;margin:0;display:flex;align-items:center;width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;outline-offset:-3px}
+#clientTrack::-webkit-scrollbar{display:none}
+#clientTrack li{display:grid;place-items:center;min-width:0;flex:0 0 calc(100% / 7);scroll-snap-align:start;height:74px;padding:8px 13px;text-align:center;line-height:1.1}
+#clientTrack img{display:block;width:auto;height:auto;max-height:52px;max-width:min(10vw,148px);object-fit:contain}
+#clientTrack li:nth-child(4) img{max-height:53px}
+#clientTrack li:nth-child(2) img{width:128px}
+#clientTrack li:nth-child(23) img{max-height:38px}
+#clientTrack li:nth-child(23){display:flex;flex-direction:column;justify-content:center;align-items:center}
+#clientTrack li:nth-child(23):after{content:"Opposti Boutique";font-weight:550;font-size:12px;line-height:1.04}
+.climaWork .methodList p{color:inherit}
+#clientTrack a{display:grid;place-items:center;min-height:44px;transition:transform .23s var(--ease)}
+#clientTrack a:hover{transform:translateY(-3px)}
+#clientTrack strong{font-weight:655;letter-spacing:-.036em;font-size:clamp(16px,1.43vw,22px);color:#152239}
+.brandControls{display:flex;justify-content:center;align-items:center;gap:9px}
+.brandControls button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:16px;border-radius:44px;color:#425179}
+.brandControls button:hover{color:var(--blue);background:#eff2ff}
+#brandExpand{font-size:14px;font-weight:580;gap:10px;padding:0 14px}
+#brandExpand .icon{font-size:13px}
+#brandAuto{position:absolute;right:4%}
+.showAll .brandControls{order:-1}
+.showAll #clientTrack{display:grid;grid-template-columns:repeat(6,1fr);margin:6px auto;width:92%;gap:16px 0;overflow:visible}
+.showAll .brandControls button:not(#brandExpand){display:none}
+.showAll #brandExpand{background:#edf1ff;color:var(--blue)}
+/* Revisione dei prezzi */
+.earn{background:linear-gradient(112deg,#eefaf7 0%,#edfff8 73%,#d1f6e8)}
+.earnGrid{display:grid;grid-template-columns:1.16fr 1fr;column-gap:8%;align-items:center;padding-block:clamp(70px,6.6vw,105px)}
+.profitIntro .eyebrow{color:#00634f}
+.profitIntro h2{margin:18px 0 22px;font-size:clamp(40px,4.05vw,62px)}
+.profitIntro h2 em{color:#00765b;display:block}
+.profitIntro p:last-child,.keepWorking p{font-size:clamp(17px,1.25vw,20px);color:#344a49;line-height:1.5;text-wrap:pretty}
+.profitResult{display:flex;flex-direction:column;align-items:start;gap:16px}
+.profitResult div{display:flex;align-items:baseline;gap:20px;line-height:1;font-size:clamp(20px,1.7vw,27px);font-weight:600;letter-spacing:-.035em}
+.profitResult strong{font-size:clamp(54px,4.9vw,84px);font-weight:660;letter-spacing:-.072em}
+.profitResult div:first-child{color:#007658;border-bottom:1px solid #a7d6ca;width:100%;padding-bottom:20px}
+.profitResult div:first-child strong{font-size:clamp(94px,9vw,148px)}
+.profitResult small{color:#405f56;font-size:13px}
+.keepWorking{grid-column:1/-1;display:grid;grid-template-columns:36% 58%;gap:12px 6%;border-top:1px solid #acd9cc;padding-top:35px;margin-top:45px}
+.keepWorking h3{grid-row:span 2;font-size:clamp(28px,2.4vw,40px);font-weight:645;letter-spacing:-.047em;line-height:1.1;text-wrap:balance}
+.keepWorking .textLink{justify-self:start;color:#00634f}
+/* Una caldaia in sei passaggi */
+.scan .plate,.scan[data-scene] .plate{background:#d6c6b6}
+.crew .scan[data-scene]>.plate img{width:100%;height:100%;object-fit:cover;object-position:88% 40%}
+.scan .plate #sceneTag{top:12px;left:50%;bottom:auto;right:auto}
+#jobAfter{overflow-wrap:anywhere}
+#jobBefore{line-height:1.3}
+#jobAfter,#jobBefore{text-wrap:pretty}
+/* Climando */
+#climando{background:linear-gradient(143deg,#f3faff,#dbeaff)}
+#climando .spread{min-height:0;padding-block:clamp(64px,6.1vw,104px)}
+#climando .copy p{color:#344769}
+#climando .copy p b{color:#09214b}
+#climando .who .clogo{mix-blend-mode:multiply}
+.climaWork{background:#0b1937;color:white;padding:clamp(54px,5vw,88px) 0}
+.climaWork .eyebrow{color:#8edbff}
+.climaWork .methodList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:33px}
+.climaWork .methodList li{border:0;border-top:1px solid #456080;color:#c5d5ef;padding:26px 0 0;line-height:1.47;letter-spacing:-.007em;font-size:clamp(16px,1.16vw,18px)}
+.climaWork .methodList li:before{display:none}
+.lever{display:flex;align-items:center;gap:13px;font-size:clamp(15px,1.3vw,20px);font-weight:560;letter-spacing:-.025em;color:#a8e8ff}
+.lever img,.lever .icon{box-sizing:border-box;display:block;padding:8px;height:42px;width:42px;background:#fff;border-radius:12px;object-fit:contain;color:#2544ed}
+.climaWork h3{color:#fff;font-size:clamp(26px,2.18vw,35px);font-weight:610;letter-spacing:-.048em;line-height:1.06;margin:23px 0 14px;max-width:17ch;text-wrap:balance}
+@media(min-width:761px) and (max-width:1080px){
+ #clientTrack li{flex-basis:20%}
+ #clientTrack img{max-width:14vw}
+ .earnGrid{column-gap:5%}
+ .profitResult div:first-child strong{font-size:8.8vw}
+ .profitResult div{gap:12px}
+ .climaWork .methodList{gap:3%}
+ .climaWork .lever{flex-direction:column;align-items:start}
+ .climaWork h3{font-size:24px}
+}
+@media(max-width:760px){
+ .brands{padding:10px 0 14px;gap:4px}
+ #clientTrack li{flex-basis:33.333333%;height:61px;padding:7px}
+ #clientTrack img{max-width:26vw;max-height:43px}
+ #clientTrack li:nth-child(4) img{max-height:46px}
+ #clientTrack strong{font-size:clamp(15px,4vw,20px)}
+ .brandControls{gap:2px}
+ #brandAuto{right:1%}
+ .showAll #clientTrack{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:96%}
+ .sideLondon .sticker{display:none}
+ .frontBuy .sticker{right:-8%}
+ .frontBuy .sticker img{height:1.35em}
+ .story14{display:flex;flex-direction:column;align-items:stretch;padding-block:52px}
+ .methodIntro{display:contents}
+ .story14 .methodWords{order:3}
+ .story14 .film14{order:2;margin:24px 0 0}
+ .story14 .methodWords p:first-child{display:none}
+ .story14 .methodWords p+p:not(.source){margin-top:20px!important}
+ .story14 .textLink{font-size:15px;text-align:left;gap:7px}
+ .earnGrid{display:flex;flex-direction:column;align-items:stretch;padding-block:54px}
+ .profitIntro h2{font-size:clamp(32px,8.35vw,47px)}
+ .profitResult{display:grid;grid-template-columns:1fr .75fr;align-items:end;gap:16px 0;margin-top:29px}
+ .profitResult div{display:block;font-size:18px}
+ .profitResult div:first-child{border:0;border-right:1px solid #a7d6ca;padding:0}
+ .profitResult div+div{padding-left:6vw}
+ .profitResult div:first-child strong,.profitResult strong{display:block;margin-bottom:8px;font-size:clamp(48px,14vw,72px)}
+ .profitResult small{grid-column:1/-1;font-size:12px}
+ .keepWorking{display:block;margin-top:28px;padding-top:26px}
+ .keepWorking p{margin-block:13px}
+ .keepWorking h3{max-width:22ch}
+ #climando .spread{padding:57px 0 41px}
+ .climaWork{padding:42px 0 49px}
+ .climaWork .methodList{display:flex;flex-direction:column;gap:28px;margin-top:20px}
+ .climaWork .methodList li{padding-top:23px;font-size:16px}
+ .climaWork h3{max-width:none;margin:17px 0 10px;font-size:26px;text-wrap:pretty}
+ .lever{font-size:17px}
+ .lever .icon,.lever img{width:37px;height:37px;padding:7px}
+ .scan .plate #sceneTag{top:auto;bottom:15px;left:50%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .climaWork .methodList.seen li:nth-child(2){animation-delay:.11s}
+ .climaWork .methodList.seen li:nth-child(3){animation-delay:.22s}
+}
